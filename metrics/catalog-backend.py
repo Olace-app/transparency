@@ -281,7 +281,7 @@ CHECKOUT_OUTCOME = frozenset(
 )
 CHECKOUT_SOURCE = frozenset({"documents_line", "research_wall", "other"})
 DOCUMENT_KIND = frozenset({"create", "edit"})
-DOCUMENT_FORMAT = frozenset({"pdf", "slides"})
+DOCUMENT_FORMAT = frozenset({"pdf", "slides", "md"})
 DOCUMENT_LOOK = frozenset({"designed", "plain"})
 DOCUMENT_LANE = frozenset({"cloud", "byok", "local", "paired"})
 DESIGNED_OFFER_STEP = frozenset({"shown", "tapped", "purchased"})
