@@ -12,6 +12,10 @@ OPENROUTER_PROVIDER_PIN = MappingProxyType({"zdr": True, "data_collection": "den
 
 `zdr: true` restricts routing to endpoints under OpenRouter's zero-data-retention policy; `data_collection: "deny"` excludes providers that would retain or train on prompts. The pin is applied to chat, tool-calling, research and utility calls alike. There is no code path that sends a first-party cloud request without it.
 
+## Providers based in the US or Europe
+
+Every request also carries `only`: the providers that OpenRouter's provider list places in the US, the EU/EEA, the UK or Switzerland, with no listed datacenter elsewhere. A provider that publishes no location is left out, unless its own legal pages state one. The list refreshes from OpenRouter every six hours; when a refresh fails, the last checked list stays in force rather than the restriction lifting. Image, voice and decision calls carry the same list.
+
 ## Scope of the guarantee
 
 What Olace enforces: the constraint is attached to every request, and OpenRouter routes only to endpoints that accept it. What Olace cannot enforce: the provider's actual server behavior. Retention on those machines is governed by OpenRouter's ZDR contracts with its providers, not by Olace's infrastructure. The claim is stated at the boundary of what the code can demonstrate. OpenRouter's policy: https://openrouter.ai/docs/guides/features/zdr
